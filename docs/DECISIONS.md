@@ -26,3 +26,10 @@ Mid-run choices made during the build, newest last. User decisions live in the s
   lease liabilities inside yfinance "Total Debt" for FCFF net debt (documented as a limit only).
 - 2026-10-22 (user): both Ask-user items resolved as "keep". FCFF net debt keeps yfinance
   "Total Debt" (lease double-count stays a documented limit). No unit-sanity warnings for now.
+
+## 2026-11-30 runtime-checks-not-assert
+- Choice: every runtime check in production code that used `assert` becomes
+  `if not <condition>: raise ValueError("<what failed>")`, with the same condition and message.
+  Tests that expected `AssertionError` now expect `ValueError` (user-approved on 2026-11-30).
+- Reason: `python -O` removes `assert` statements, so these checks would silently stop running.
+  Found in the cross-repo audit of 2026-11-30 (`~/Python/AUDIT.md`).
