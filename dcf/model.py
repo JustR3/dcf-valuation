@@ -123,7 +123,8 @@ def discount(base_cf: float, path: Sequence[float], r: float, g_t: float) -> Val
     n = len(path)
     terminal_pv = cf * (1.0 + g_t) / (r - g_t) / (1.0 + r) ** n
     total = explicit + terminal_pv
-    assert math.isfinite(total), "non-finite PV"
+    if not math.isfinite(total):
+        raise ValueError(f"non-finite PV: explicit={explicit!r}, terminal={terminal_pv!r}")
     return ValueBreakdown(
         explicit_pv=explicit,
         terminal_pv=terminal_pv,

@@ -12,3 +12,4 @@ One line per completed plan task, newest last.
 - 2026-10-22: task 7 — README rewritten as the owner doc; tests/test_readme_commands.py runs every documented command.
 - 2026-10-22: task 8 — reviewer findings triaged and applied (185 tests); live check: AAPL/KO/XOM ok in both models with current dates, JPM refused (financials), TSM refused (currency).
 - 2026-10-24: CI — added .github/workflows/test.yml (offline pytest + ruff check, permissions: contents: read); .gitignore now tracks workflows.
+- 2026-11-30 task 1 (fix/runtime-checks-not-assert): 1 runtime assert → ValueError in dcf/model.py (non-finite PV); 1 new test; suite 186 passed.
