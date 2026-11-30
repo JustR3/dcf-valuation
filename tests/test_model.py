@@ -325,3 +325,11 @@ def test_model_module_is_pure():
 def test_growth_at_or_below_minus_100_percent_rejected(call):
     with pytest.raises(ValueError, match="-100%|100%"):
         call()
+
+
+def test_discount_raises_value_error_on_non_finite_pv():
+    # The finite-PV check must survive `python -O` (it was an assert).
+    from dcf.model import discount
+
+    with pytest.raises(ValueError, match="non-finite PV"):
+        discount(1e308, [1.0], r=0.10, g_t=0.02)  # cash flow overflows to inf
